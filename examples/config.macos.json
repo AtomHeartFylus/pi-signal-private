@@ -1,0 +1,19 @@
+{
+  "v": 3,
+  "node": "laptop",
+  "deviceLabels": {
+    "desktop": "Pi Desktop",
+    "laptop": "Pi Laptop"
+  },
+  "java": "/Users/YOU/Library/Application Support/SignalBridge/runtime/jre/Contents/Home/bin/java",
+  "signalHome": "/Users/YOU/Library/Application Support/SignalBridge/runtime/signal-cli-0.14.11",
+  "profile": "/Users/YOU/Library/Application Support/SignalBridge/profile",
+  "privateDir": "/Users/YOU/Library/Application Support/SignalBridge/private",
+  "globalConfig": "/Users/YOU/Library/Application Support/SignalBridge/private/global-config.json",
+  "cwd": "/Users/YOU/Library/Application Support/SignalBridge/private",
+  "stateDir": "/Users/YOU/Library/Application Support/SignalBridge/profile.pi-signal-state",
+  "selfDevice": null,
+  "peers": {
+    "desktop": { "deviceId": null }
+  }
+}

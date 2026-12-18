@@ -1,0 +1,14 @@
+node_modules/
+**/.tmp*/
+*.log
+.env
+*.local.json
+*.tgz
+# Local pilot/evidence: preserve on disk, exclude from any future source publication.
+# Git publication still requires its own complete staged-file review.
+/AGENTS.md
+docs/internal/
+docs/BASELINE.json
+docs/DESIGN.md
+docs/VERIFICATION.md
+docs/verification.json

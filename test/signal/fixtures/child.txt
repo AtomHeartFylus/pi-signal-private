@@ -1,0 +1,14 @@
+const readline = require('node:readline');
+if (process.argv[2] === 'command') {
+  process.stdout.write(JSON.stringify({ value: '雪\nline' }) + '\r\n');
+} else {
+  readline.createInterface({ input: process.stdin }).on('line', line => {
+    const request = JSON.parse(line);
+    const note = JSON.stringify({ jsonrpc: '2.0', method: 'receive', params: { text: '雪\nline' } }) + '\r\n';
+    const response = JSON.stringify({ jsonrpc: '2.0', id: request.id, result: 0 }) + '\r\n';
+    const bytes = Buffer.from(note + response);
+    const split = bytes.indexOf(Buffer.from('雪')) + 1;
+    process.stdout.write(bytes.subarray(0, split));
+    setTimeout(() => process.stdout.write(bytes.subarray(split)), 5);
+  });
+}

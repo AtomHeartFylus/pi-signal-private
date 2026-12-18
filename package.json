@@ -1,0 +1,51 @@
+{
+  "name": "pi-signal-private",
+  "version": "0.3.0-alpha.1",
+  "publishConfig": {
+    "tag": "alpha"
+  },
+  "type": "module",
+  "description": "Exchange explicit requests and replies across your machines with Pi and Signal Note to Self",
+  "author": "Filippo Milanoli Turlotte",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AtomHeartFylus/pi-signal-private.git"
+  },
+  "homepage": "https://github.com/AtomHeartFylus/pi-signal-private#readme",
+  "bugs": {
+    "url": "https://github.com/AtomHeartFylus/pi-signal-private/issues"
+  },
+  "files": [
+    "extensions/",
+    "src/",
+    "scripts/device-candidates.mjs",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/PROTOCOL.md",
+    "docs/SECURITY.md",
+    "examples/"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "pi-package",
+    "signal",
+    "pi-to-pi",
+    "explicit-send"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/signal.ts"
+    ]
+  }
+}

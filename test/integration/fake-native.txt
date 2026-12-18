@@ -1,0 +1,52 @@
+// Executed only via node -e by composed.test.js; all identifiers/content synthetic.
+const readline = require('node:readline');
+const aci = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+const number = '+15550101010';
+const peerId = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+const replyId = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+const mode = process.argv[1];
+function output(value) {
+  const bytes = Buffer.from(JSON.stringify(value) + '\r\n');
+  // Deliberately split within a multibyte UTF-8 character when one is present.
+  const at = bytes.indexOf(Buffer.from('é'));
+  const split = at < 0 ? Math.floor(bytes.length / 2) : at + 1;
+  process.stdout.write(bytes.subarray(0, split));
+  process.stdout.write(bytes.subarray(split));
+}
+function envelope(payload, device = 3) {
+  return {jsonrpc:'2.0', method:'receive', params:{subscription:0, result:{account:number, envelope:{sourceUuid:aci, sourceNumber:number, sourceDevice:device, syncMessage:{sentMessage:{destinationUuid:aci, destinationNumber:number, timestamp:1, message:JSON.stringify({v:4,from:'laptop',to:'desk',payload}), expiresInSeconds:0, isExpirationUpdate:false, viewOnce:false, isEndSession:false, isProfileKeyUpdate:false, hasProfileKey:true, attachments:[], mentions:[], previews:[], contacts:[], textStyles:[]}}}}}};
+}
+function ask(id, text) { const now = Date.now(); return {v:1,kind:'ask',id,created_at:now,expires_at:now+300000,text}; }
+if (mode === 'accounts') { output([{aci,number}]); }
+else if (mode === 'rpc') {
+  process.on('SIGTERM', () => process.exit(0));
+  const input = readline.createInterface({input:process.stdin});
+  input.on('line', line => {
+    const request = JSON.parse(line);
+    process.stderr.write(JSON.stringify({method:request.method,params:request.params}) + '\n');
+    if (request.method === 'subscribeReceive') {
+      output(envelope(ask('dddddddd-dddd-4ddd-8ddd-dddddddddddd','PRIVATE_UNRELATED_é'), 9));
+      output(envelope(ask(peerId,'peer ask café')));
+      output({jsonrpc:'2.0',id:request.id,result:0});
+    } else if (request.method === 'send') {
+      const p = request.params;
+      if (Object.keys(p).sort().join(',') !== 'message,noteToSelf' || p.noteToSelf !== true) process.exit(3);
+      const wire = JSON.parse(p.message);
+      if (wire.v !== 4 || wire.from !== 'desk' || wire.to !== 'laptop') process.exit(4);
+      output({jsonrpc:'2.0',id:request.id,result:{timestamp:1,results:[{type:'SUCCESS'}]}});
+      if (wire.payload.kind === 'ask') {
+        // Exercise a responder five seconds behind, independent of OS clock jitter.
+        const created_at = process.argv[2] === 'ack' ? wire.payload.created_at - 5000 : Date.now();
+        const expires_at = Math.min(wire.payload.expires_at, created_at + 600000);
+        output(envelope({v:1,kind:'reply',id:replyId,created_at,expires_at,reply_to:wire.payload.id,status:'done',text:'peer reply café'}));
+      }
+    } else if (request.method === 'unsubscribeReceive') {
+      // Closing after unsubscribe is a valid best-effort shutdown path. Exit before
+      // a response, so the owner observes an actual normal close even on Windows,
+      // where SIGTERM cannot be handled by the child.
+      if (process.argv[2] === 'ack') output({jsonrpc:'2.0',id:request.id,result:null});
+      else process.exit(0);
+    } else process.exit(5);
+  });
+  input.on('close', () => process.exit(0));
+} else process.exit(6);
