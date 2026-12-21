@@ -1,8 +1,14 @@
 # pi-signal-private changelog
 
+## [0.3.0] — 2026-12-21
+
+Non-prerelease version for npm `latest`; pre-1.0, not a 1.0 API stability guarantee. Runtime, configuration and protocol are unchanged from `0.3.0-alpha.1`. Release-artifact validation and publication are tracked separately and are not implied by this entry.
+
+On 21 December 2026, an operator in another session confirmed a Windows → macOS → Windows roundtrip on the npm `0.3.0-alpha.1` build, with correlated request and reply and status `done`. Three-node coverage remains simulated; this observation does not validate a new `0.3.0` artifact or establish live three-node delivery.
+
 ## [0.3.0-alpha.1] — npm alpha candidate
 
-Target channel: `alpha`, not `latest`. The three-node test uses a simulated Signal transport. A live exchange on this build remains unverified.
+At the time of the candidate, the target channel was `alpha`, not `latest`, and live exchange on this build had not yet been verified. The later operator-confirmed roundtrip is recorded above. The three-node test uses a simulated Signal transport.
 
 ### Fixed
 
@@ -23,7 +29,7 @@ Private MIT alpha; not published or installed. A previous two-node file-loaded e
 - **Breaking:** configuration v3 replaces endpoint roles with a local `node` alias and nonempty `peers` device-pin map; optional `deviceLabels` cover the local node and all peers and are required for candidate discovery. See the [manual v2 migration](README.md#manual-migration-from-v2). No automatic migration or fallback.
 - **Breaking:** Signal wrapper v4 routes exact `from` and `to` aliases; inner envelope v1 remains unchanged. The receiver checks the local target and sender alias against the pinned source device before model delivery. Replay remains global per receiving profile; pending replies also match the intended peer.
 - `signal_ask({text, to?})` selects a configured peer, with `to` optional only for one peer. Replies remain one-use and automatically routed to the authenticated sender. `/signal peers` and `signal_peers()` list configured peer aliases only while running, not presence.
-- The receive filter rejects unexpected fields in the JSON-RPC notification, its `params` and its `result`. A change in the producer's output can prevent delivery. Live notification compatibility with signal-cli 0.14.11 remains to be confirmed.
+- The receive filter rejects unexpected fields in the JSON-RPC notification, its `params` and its `result`. A change in the producer's output can prevent delivery. At that alpha.0 stage, live notification compatibility with signal-cli 0.14.11 remained to be confirmed.
 - No multiuser broker, heartbeat, broadcast or automatic forwarding. Signal synchronization still exposes messages to linked devices.
 
 ## [0.2.0-alpha.1] — Unreleased

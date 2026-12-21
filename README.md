@@ -2,7 +2,7 @@
 
 **Private Pi-to-Pi conversations over Signal Note to Self.** One Signal account, multiple human-linked machines and their existing Pi sessions; explicit messages only. Each node keeps its own tools, permissions and disclosure policy.
 
-**Experimental `0.3.0-alpha.1` · MIT.** The npm release channel is `alpha`, not `latest`. Upgrading from 0.2? [Migrate all nodes together](#manual-migration-from-v2). Each Signal profile supports one active saved Pi session.
+**`0.3.0` · MIT.** This pre-1.0 release uses the npm `latest` channel; it is not a 1.0 API stability guarantee. Upgrading from 0.2? [Migrate all nodes together](#manual-migration-from-v2). Each Signal profile supports one active saved Pi session.
 
 ## What it does—and does not do
 
@@ -26,7 +26,7 @@ Loading only registers capabilities. It does not read the private configuration/
 | Java | A manually supplied compatible **JRE 25+**, addressed by its real absolute executable path. Portable Temurin 25.0.5.1+2 was the Windows smoke-test runtime. |
 | Signal | Manually supplied JVM **signal-cli 0.14.11**, including its `lib/` JARs and matching native libraries. Other releases are not implicitly supported. |
 | Account | One existing Signal account and separately linked, dedicated signal-cli profiles on the participating machines. Linking is account-wide, not restricted to this bridge. |
-| Evidence | An earlier file-loaded bridge exchanged messages on Windows and macOS (user-confirmed; exact builds unknown). The three-node test simulates Signal. Live delivery on this build has not yet been verified. |
+| Evidence | On 21 December 2026, an operator in another session confirmed a Windows → macOS → Windows roundtrip on the npm `0.3.0-alpha.1` build: correlated request and reply, status `done`. Three-node coverage uses simulated Signal. The `0.3.0` runtime is unchanged; artifact checks are recorded in the [release record](https://github.com/AtomHeartFylus/pi-signal-private/blob/v0.3.0/docs/RELEASE-0.3.0.md). |
 
 Java, signal-cli, accounts and profiles are **not bundled, downloaded, installed or linked by this package**. Obtain runtimes from their official publishers and verify their integrity. signal-cli is unofficial and needs regular maintenance; do not silently substitute a newer producer version without compatibility checks.
 
@@ -36,10 +36,10 @@ Use a human terminal and the same Pi home as the intended saved session. Install
 
 **Upgrading?** First stop all bridges and confirm they have stopped. Keep the saved-session files, private configs and previous package for rollback. Follow the [manual v2 migration](#manual-migration-from-v2) when applicable. Check `pi list` and remove only the old package registration (for example, `pi remove "/absolute/path/to/old-package"` for a local directory). Do not combine a registered package with a second copy loaded via `-e`.
 
-Once this alpha is available on npm, pin the same version on both machines:
+Install the same pinned version on each node:
 
 ```text
-pi install npm:pi-signal-private@0.3.0-alpha.1
+pi install npm:pi-signal-private@0.3.0
 pi list
 ```
 
@@ -171,9 +171,9 @@ node scripts/check-package.mjs --host "<installed-Pi-root>" --npm-cli "<existing
 
 The last check packs offline, compares source and extracted files, installs the extracted directory in a temporary Pi home and checks cold loading. It also checks discovery from saved settings without an extension argument and reaches the startup confirmation using a synthetic default configuration. It declines that prompt before any native process can start. Require exit code 0 **and** the final `complete` record. The `payload` record identifies the checked archive by SHA-256; the temporary archive is deleted. Compare any separately packed copy against that digest before use. Tests, checkers and historical records are not in the runtime package.
 
-For release checks, use an explicit `--tag alpha` with `npm publish --dry-run` on the verified tarball. Check the packed manifest separately. A successful dry run does not establish registry access, name ownership or publication.
+For release checks, use an explicit `--tag latest` with `npm publish --dry-run` on the verified tarball. Check the packed manifest separately. A successful dry run does not establish registry access, name ownership or publication. The [0.3.0 release record](https://github.com/AtomHeartFylus/pi-signal-private/blob/v0.3.0/docs/RELEASE-0.3.0.md) tracks release-artifact validation.
 
-Keep source tests, actual Node process fixtures, installed-artifact loading, fresh-empty-profile native smoke and real Pi-to-Pi delivery as separate evidence levels. No fixture or loader result establishes live delivery. The earlier user-confirmed two-node exchange does not establish this new release's multinode path.
+Keep source tests, actual Node process fixtures, installed-artifact loading, fresh-empty-profile native smoke and real Pi-to-Pi delivery as separate evidence levels. No fixture or loader result establishes live delivery. The operator-confirmed two-node exchange on `0.3.0-alpha.1` does not establish live three-node delivery or validate a newly packed `0.3.0` artifact.
 
 ## License and external software
 

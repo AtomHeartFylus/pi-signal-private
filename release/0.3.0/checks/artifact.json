@@ -1,0 +1,14 @@
+{
+  "check": "verified-release-artifact",
+  "version": "0.3.0",
+  "tag": "latest",
+  "files": 20,
+  "sha256": "67075e0e8d8fba670b686ab7ccc666fa51acac54ddefd5d7d131dc31581ee2b2",
+  "sha512": "sha512-NAM1FSThV0mt2XzvLhb12cq1UnGhN+VM7BtEhd6Z9ZReoLQ72XIQg1OASdWNil4m7LhCqo+VRX8xyLynmB72lg==",
+  "matchesPackageChecker": true,
+  "runtimeFilesCompared": 11,
+  "runtimeNormalizedIdentical": true,
+  "runtimeExactByteDifferences": 11,
+  "liveSignal": false,
+  "publication": false
+}
